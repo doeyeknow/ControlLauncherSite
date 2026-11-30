@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="How to get root-style control on an Android phone that can't be rooted: disable system apps, change the interface, manage permissions and battery drain, and create modules by describing what you want." />
+    <meta name="keywords" content="how to root a phone that can't be rooted, locked bootloader root alternative, root without rooting Android, disable system apps without root, change Android interface without root" />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://launcher.eyeknow.app/root-without-rooting.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Root-style control for a phone that can't be rooted" />
+    <meta property="og:description" content="Control gives locked-bootloader Android phones the functions people root for, without unlocking the bootloader." />
+    <meta property="og:url" content="https://launcher.eyeknow.app/root-without-rooting.html" />
+    <link rel="icon" href="data:," />
+    <title>Root-Style Control for a Phone That Can't Be Rooted — Control</title>
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I root a phone that can't be rooted?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If the bootloader is locked, true root is usually off the table. Control takes the other road: a governed shell bridge gives you the controls people root for \u2014 stopping and disabling apps including system apps, changing permissions, managing background drain, and reshaping the interface \u2014 without unlocking the bootloader or installing Magisk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Control actual root?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Control does not unlock the bootloader, write to the system partition, or install a root binary. It is the closest practical substitute: root-style control through Android's shell identity, with confirmations, a refuse-list for system-critical packages, and an audit log."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Control disable system apps without root?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, with Deep view on. Control can force-stop and disable apps, system apps included, while packages Android cannot run without stay protected by the bridge refuse-list."
+      }
+    }
+  ]
+}</script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="kicker2">Locked bootloader guide</p>
+          <h1>How to get root-style control on a phone that can't be rooted</h1>
+          <p>True root needs an unlocked bootloader. When that door is closed, Control takes the other road: a governed shell bridge plus a launcher that replaces the interface you live in.</p>
+        </div>
+        <div class="grid3">
+          <div class="card"><span class="badge">APPS</span><h3>Stop and disable bloat</h3><p>Force-stop and disable apps, system apps included, with system-critical packages protected by a refuse-list.</p></div>
+          <div class="card"><span class="badge">INTERFACE</span><h3>Rebuild the surface</h3><p>Change home, menus, Settings, themes, fonts, density, widgets, browser, radio, chat, notifications, and popup app windows.</p></div>
+          <div class="card"><span class="badge">MODULES</span><h3>Describe the feature</h3><p>Tell Control what you want in the Modules screen; the builder creates a signed module you can install and toggle.</p></div>
+        </div>
+        <div class="callout"><p><b>Honest limit:</b> Control is not root. It does not unlock the bootloader or write to the system partition, and the bridge restarts after a reboot. What it gives you is the practical control rooting promised.</p></div>
+        <p><a class="dl-btn" href="control-launcher.apk" download="control-launcher.apk">↓ Download Control for Android</a></p>
+        <p><a href="./">Back to Control</a></p>
+      </div>
+    </section>
+  </body>
+</html>
