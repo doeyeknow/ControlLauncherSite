@@ -1,3 +1,4 @@
 control-launcher-*.apk
 !control-launcher-2.21.apk
+!control-launcher-2.22.apk
 .vercel/
