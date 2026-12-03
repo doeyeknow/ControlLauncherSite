@@ -1,7 +1,7 @@
 {
-  "apk": "control-launcher-2.50.apk",
-  "sha256": "6b13d69a3b252b6d273c17af1c5ab51fa0d40fb4b5397c3aa97f272d2a292efe",
-  "size": 24809439,
-  "versionCode": 155,
-  "versionName": "2.50"
+  "apk": "control-launcher-2.51.apk",
+  "sha256": "167184a6fd91d52ea6d1d8ac5d68ce9dff16994bd57dad27b0bd97ecc94164e0",
+  "size": 24817631,
+  "versionCode": 156,
+  "versionName": "2.51"
 }
