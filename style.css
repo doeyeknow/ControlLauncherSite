@@ -101,6 +101,11 @@ a { color: var(--accent); }
 }
 .chip b { color: var(--accent); font-weight: 600; }
 .hero-note { margin-top: 18px; font-size: 13.5px; color: #8fa294; max-width: 36em; }
+.hero-video { margin-top: 22px; max-width: 640px; }
+.hero-video video, .setup-video video { width: 100%; border-radius: 14px; border: 1px solid rgba(255,255,255,.14); background: #000; display: block; }
+.setup-video { max-width: 760px; margin: 18px 0 22px; }
+.setup-steps { max-width: 46em; line-height: 1.65; }
+.setup-steps li { margin-bottom: 8px; }
 
 /* ---------- Download card ---------- */
 .dl-card {

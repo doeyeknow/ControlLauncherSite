@@ -125,6 +125,10 @@
             <span class="chip"><b>0</b> accounts to create</span>
             <span class="chip"><b>root-style</b> control, no root</span>
           </div>
+          <div class="hero-video">
+            <video src="control-features.mp4" poster="control-features-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Control Launcher feature tour video"></video>
+            <p class="hero-note">The one-minute tour: every menu, every theme, and what Control can do. <a href="#setup-guide">Bridge setup guide ↓</a></p>
+          </div>
         </div>
 
         <div class="hero-dl">
@@ -235,6 +239,27 @@
         </div>
       </div>
     </header>
+
+    <!-- ================= SETUP GUIDE ================= -->
+    <section id="setup-guide">
+      <div class="wrap">
+        <h2>Setup guide: turn on the bridge</h2>
+        <p>Deep view's bridge is what gives Control its root-style powers. Pairing takes one six-digit code from Android's Developer options — and window mode keeps the code and Control's entry box on screen at the same time.</p>
+        <div class="setup-video">
+          <video src="bridge-setup.mp4" poster="bridge-setup-poster.jpg" controls playsinline preload="metadata" aria-label="Bridge setup video"></video>
+        </div>
+        <ol class="setup-steps">
+          <li><b>Install Control</b> and set it as your home app.</li>
+          <li><b>Open Deep view</b> in Control and keep its window on screen — the pairing code goes here.</li>
+          <li><b>Open Android Settings in window mode</b> beside Deep view, so both stay visible.</li>
+          <li><b>Turn on Developer options:</b> Settings → About phone → tap <b>Build number</b> seven times.</li>
+          <li><b>Enable Wireless debugging:</b> Settings → System → Developer options → <b>Wireless debugging</b> on, then tap it.</li>
+          <li><b>Get the pairing code:</b> tap <b>Pair device with pairing code</b>. A six-digit code appears — keep that window visible, codes expire.</li>
+          <li><b>Enter the code in Deep view</b> (add the IP:port if Control asks) and tap Pair. The bridge starts itself.</li>
+          <li><b>After a reboot</b> the bridge reconnects on <b>localhost:5555</b>; the first start after a reboot may need Wireless debugging once.</li>
+        </ol>
+      </div>
+    </section>
 
     <!-- ================= THE WORRY LIST ================= -->
     <section>
