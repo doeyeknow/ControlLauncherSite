@@ -1,0 +1,505 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" /><meta name="color-scheme" content="dark" /><meta name="description" content="Control Launcher release history, including 2.85 stack archiving, Messages cleanup, Deep View pairing, Display off, and earlier build history." /><link rel="canonical" href="https://launcher.eyeknow.app/changelog.html" /><link rel="icon" href="data:," /><title>Control Changelog</title><link rel="stylesheet" href="style.css" /></head><body><div class="home-scene" aria-hidden="true"><div class="scene-galaxy"><div class="galaxy" data-stars="120"><span class="galaxy-nebula n1"></span><span class="galaxy-nebula n2"></span><span class="galaxy-nebula n3"></span><span class="galaxy-band"></span></div></div><div class="scene-sky"></div><div class="cloud c1"><span class="cloud-in"></span></div><div class="cloud c2"><span class="cloud-in"></span></div><div class="cloud c3"><span class="cloud-in"></span></div><div class="scene-sun"></div><div class="scene-mtn mtn-left"><svg viewBox="0 0 600 300" preserveAspectRatio="none"><path d="M0 300 L120 120 L210 190 L330 60 L470 180 L600 300 Z" fill="#315c4d"/><path d="M300 92 L330 60 L365 96 L345 104 L330 88 L315 104 Z" fill="#f6ead0"/></svg></div><div class="scene-mtn mtn-right"><svg viewBox="0 0 600 300" preserveAspectRatio="none"><path d="M0 300 L130 180 L260 70 L380 190 L480 110 L600 300 Z" fill="#2b5145"/><path d="M232 104 L260 70 L292 106 L272 114 L260 98 L246 114 Z" fill="#f6ead0"/></svg></div><div class="scene-ground"></div><svg class="scene-grass grass-back" viewBox="0 0 400 120" preserveAspectRatio="none"><g fill="#2f7d4f"><path d="M20 120 C24 70 18 40 8 8 C28 42 34 78 34 120Z"/><path d="M80 120 C84 62 78 34 66 4 C88 38 94 76 94 120Z"/><path d="M150 120 C154 72 148 42 138 10 C158 44 164 80 164 120Z"/><path d="M230 120 C234 64 228 36 216 6 C238 40 244 78 244 120Z"/><path d="M310 120 C314 70 308 42 298 12 C318 46 324 80 324 120Z"/></g></svg><svg class="scene-grass grass-front" viewBox="0 0 400 140" preserveAspectRatio="none"><g fill="#3f9d63"><path d="M30 140 C36 82 28 46 16 8 C40 48 48 90 48 140Z"/><path d="M110 140 C116 76 108 42 94 6 C120 46 128 88 128 140Z"/><path d="M200 140 C206 84 198 50 186 12 C210 52 218 92 218 140Z"/><path d="M290 140 C296 78 288 44 274 8 C300 48 308 90 308 140Z"/><path d="M360 140 C364 96 358 66 348 34 C366 68 372 100 372 140Z"/></g></svg></div><div class="topbar2"><div class="galaxy" data-stars="36"><span class="galaxy-nebula n1"></span><span class="galaxy-nebula n2"></span></div><div class="galaxy-scrim"></div><div class="topbar-inner"><a class="tb-brand" href="index.html">Control<span class="dot">.</span></a><nav class="tb-links" aria-label="Site"><a href="index.html#features">Features</a><a href="guide.html">Guide</a><a href="deep-view.html">Deep View</a><a href="changelog.html">Changelog</a><a class="tb-keep" href="index.html#download">Download</a><button class="tb-menu-btn" id="site-menu-open" type="button" aria-expanded="false" aria-controls="site-menu">☰ <span class="tb-menu-word">Menu</span></button></nav></div></div><div class="menu-overlay" id="site-menu" aria-hidden="true"><div class="galaxy" data-stars="110"><span class="galaxy-nebula n1"></span><span class="galaxy-nebula n2"></span><span class="galaxy-nebula n3"></span><span class="galaxy-band"></span></div><button class="menu-overlay-x" id="site-menu-close" type="button" aria-label="Close menu">×</button><nav class="menu-overlay-items" aria-label="Full menu"><a href="index.html">Home</a><a href="index.html#features">Features</a><a href="guide.html">Setup guide</a><a href="deep-view.html">Deep View</a><a href="changelog.html">Changelog</a><a href="root-without-rooting.html">Root without rooting</a><a href="index.html#download">Download Control</a><p class="menu-overlay-note">Control is the closest thing to rooting a phone that can't be rooted — root-style control, without unlocking the bootloader.</p></nav></div><main class="page-hero"><div class="wrap"><p class="kicker">Changelog</p><h1>Control release history</h1><p>Current release: <b>Control 2.85</b>. Every release installs over the last with the same signing key.</p><div class="timeline"><div class="tl-item"><div class="tl-ver"><span class="v">v2.85</span><span class="s">2026-12-04</span></div><div><h3>Stack archive and navbar padding fix</h3><p>Messages archives the front stack conversation after 5 seconds in view, with starred conversations staying. Window-mode bounds use the full window height so windows end at the navbar top without the extra gap.</p></div></div><div class="tl-item"><div class="tl-ver"><span class="v">v2.84</span><span class="s">2026-12-04</span></div><div><h3>Messages search stays on the slide</h3><p>Messages search and filter stay on the Messages slide folder list and hide inside an opened message window.</p></div></div><div class="tl-item"><div class="tl-ver"><span class="v">v2.83</span><span class="s">2026-12-04</span></div><div><h3>Brightness returns to automatic</h3><p>Display off unlock returns brightness to automatic. Settings → Messages gained cleanup toggles, and Messages gained search and filter controls.</p></div></div><div class="tl-item"><div class="tl-ver"><span class="v">v2.82</span><span class="s">2026-12-04</span></div><div><h3>Developer options popup and Messages cleanup</h3><p>Deep View opens Developer options in a separate 20%-height popup and tries Wireless debugging. Messages gained cleanup for seen-message archiving, spam and one-time-code deletion options, SMS STOP unsubscribe, and email mailing-list flagging.</p></div></div><div class="tl-item"><div class="tl-ver"><span class="v">v2.81</span><span class="s">2026-12-04</span></div><div><h3>Window bounds and Display off navbar</h3><p>Window-mode apps stop above the navbar. Display off removes the navbar by shell overscan and hides the app-switcher button while the Display off screen shows.</p></div></div><div class="tl-item"><div class="tl-ver"><span class="v">v2.80</span><span class="s">2026-12-04</span></div><div><h3>Display off fingerprint starts itself</h3><p>DisplayLock fingerprint listening starts on resume and window focus after Android unlocks, and the lock hides system bars more reliably.</p></div></div><div class="tl-item"><div class="tl-ver"><span class="v">v2.79</span><span class="s">2026-12-04</span></div><div><h3>localhost:5555 bridge start</h3><p>Bridge auto-start prepares localhost:5555 first, using Wireless debugging only to switch adbd to port 5555 when needed.</p></div></div><div class="tl-item"><div class="tl-ver"><span class="v">v2.50</span><span class="s">2026-12-03</span></div><div><h3>Native adb bridge path</h3><p>Deep View pairs, connects, and runs the bridge starter through a bundled native adb client, with Control's built-in client kept as fallback.</p></div></div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v2.06</span><span class="s">2026-11-29</span></div>
+            <div class="tl-body">
+              <h3>Energy management covers system apps<span class="status-pill current">CURRENT</span></h3>
+              <p>Automatic energy management now includes system apps. The packages Android cannot run without stay protected by the same refuse-list Deep view uses.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v2.05</span><span class="s">2026-11-29</span></div>
+            <div class="tl-body">
+              <h3>Automatic energy management</h3>
+              <p>Control now manages energy on its own: background apps that sit idle while the screen is off or the battery is low get stopped, and Control's own background polling slows as the battery drops. It never stops Control, the app on screen, your favorites, or anything used in the last half hour. System apps are managed too.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v2.04</span><span class="s">2026-11-29</span></div>
+            <div class="tl-body">
+              <h3>Back buttons and an app switcher</h3>
+              <p>Every settings screen has a Back button to the main Settings window. The ring menu opens more reliably over other apps and from the assistant. Home sits in the Home submenu with your favorites, Settings sits in the Settings submenu, and Apps offers Open apps — a switcher with Close all — or All apps.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v2.03</span><span class="s">2026-11-29</span></div>
+            <div class="tl-body">
+              <h3>Slide area over all apps</h3>
+              <p>A slide strip now sits over other apps: long-press it to open the menu on top. Releasing on a menu item opens its submenu, sliding up from the slider goes back, the slide area has padding at both ends so the first item is reachable, and the channel settings popup fits the screen.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v2.02</span><span class="s">2026-11-29</span></div>
+            <div class="tl-body">
+              <h3>Smoother wheel</h3>
+              <p>The app wheel spins smoother: per-frame sorting and allocations removed, app icons cached as bitmaps, and the wheel renders on a hardware layer.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v2.01</span><span class="s">2026-11-29</span></div>
+            <div class="tl-body">
+              <h3>Walkie page moved into the ring</h3>
+              <p>The walkie page is gone: its LCD screen now sits in the center of the ring (100px left), tapping it opens channel settings, and the talk button is centered at the bottom below the wheel. On the app wheel, lifting your finger after a spin opens the selected item.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v2.00</span><span class="s">2026-11-29</span></div>
+            <div class="tl-body">
+              <h3>Walkie in the ring menu</h3>
+              <p>The walkie-talkie now lives inside the ring menu: tapping Walkie opens the channel ring in place, with an LCD-style readout in place of the label and the push-to-talk button in the ring center. The selected item’s label now sits behind the front icons. The bottom spin is absolute across the screen width — center is 50% rotated, the left edge 0% — sliding up selects the front item, and sliding down goes back.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.99</span><span class="s">2026-11-29</span></div>
+            <div class="tl-body">
+              <h3>Center label, bottom spin, walkie ring</h3>
+              <p>The selected item’s label now sits in the center of the ring, and the ring spins by moving a finger horizontally along the bottom of the screen. Walkie channels use the same expanded ring, with the push-to-talk button centered over it and the slider hidden. All apps opened from Control now open in popup view.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.98</span><span class="s">2026-11-28</span></div>
+            <div class="tl-body">
+              <h3>Admin cleanup, popup launches</h3>
+              <p>The Modules admin view is cleaned up into grouped sections with compact request rows and Approve/Deny side by side, modules show short proper names, and installed modules have on/off switches. The popup-view module now works everywhere: with it installed, apps opened from the drawer, favorites, and ring menu open in a popup window. Tapping Apps on the ring opens a 2x app ring with refreshed real app icons.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.97</span><span class="s">2026-11-28</span></div>
+            <div class="tl-body">
+              <h3>Bottom selection card, closer icons</h3>
+              <p>The box naming the selected item now sits at the bottom of the screen, 80% wide and centered. The wheel is icons only — no center disc — with the icons closer together, a redrawn clearer icon set, and no duplicate icons. You can turn the wheel by dragging from anywhere on the screen; a tap away still closes it. A fix also stops the menu from opening a sub-menu by itself when opened with the Home button.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.96</span><span class="s">2026-11-28</span></div>
+            <div class="tl-body">
+              <h3>Hold menu wheel turned</h3>
+              <p>The hold menu wheel is turned 90 degrees and made half again as large: the same glossy 3D wheel now stands tall, pucks travel up and down, and the selected puck sits at the side. Drag up or down to spin it slowly, fling to spin fast. A fix also makes the wheel move with your finger right from the opening long-press.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.95</span><span class="s">2026-11-28</span></div>
+            <div class="tl-body">
+              <h3>3D hold menu + Home button</h3>
+              <p>The hold menu is now the same glossy 3D platform as Settings: drag to spin it slowly, fling it to spin fast, and it settles on the centered item. Hold still to open a destination's sub-menu. Control can also be set as the default assistant app, so holding Home opens this menu over any app — that replaces Google Assistant/Gemini on Home-hold.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.94</span><span class="s">2026-11-28</span></div>
+            <div class="tl-body">
+              <h3>One sound, whole card</h3>
+              <p>The share sound is shorter and simpler: the whole contact card is compressed into a single file and sent as one sound at 12 kHz — name, keys, 100x100 photo, websites, notes, and any picked private channels. A card with a photo plays in about six seconds. It is a high-pitched sound most people will hear, and the app shows the playing time before it starts. v1.94 still hears older Control sounds; older phones need this update to hear the new one.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.93</span><span class="s">2026-11-28</span></div>
+            <div class="tl-body">
+              <h3>Whole card by sound</h3>
+              <p>The share sound now plays around 10 kHz (8.0–11.8 kHz) and carries the whole contact card as one package: photo thumbnail, websites, notes, full name, encryption key, and any picked private channels. It is a high-pitched sound most people will hear, and the app shows the full playing time before it starts. v1.93 still hears older Control sounds; older phones need this update to hear the new one.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.92</span><span class="s">2026-11-27</span></div>
+            <div class="tl-body">
+              <h3>Share sound that decodes</h3>
+              <p>The share sound drops from near-ultrasound to a lower high band (12.0–15.8 kHz) that phone speakers and microphones handle reliably — v1.91's band was too high to decode on real hardware. It is a high-pitched sound: many adults may barely hear it, younger listeners will. Everything else from v1.91 stays: picked channel keys in the sound, mutual play-and-reply exchange, and contact-card photo, websites, and notes.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.91</span><span class="s">2026-11-27</span></div>
+            <div class="tl-body">
+              <h3>Near-ultrasound share sound</h3>
+              <p>Key-share sounds now play near ultrasound (18.0–19.9 kHz) — most adults won't hear them, though younger listeners may catch a faint tone. Picked private channels ride in the sound, contact exchanges answer back automatically with an acknowledgment, and your contact card can carry a photo, websites, and notes from the Settings profile card.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.90</span><span class="s">2026-11-27</span></div>
+            <div class="tl-body">
+              <h3>Automatic tap exchange</h3>
+              <p>Tap two Control phones together and contact cards exchange automatically from any screen — picked private channels come along, sealed to the recipient, and join with background listening on. Share sounds are a soft chime now, Settings submenus live on the card, channels group private-first, and the walkie wears an LCD with a connected-users ticker.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.89</span><span class="s">2026-11-27</span></div>
+            <div class="tl-body">
+              <h3>Widget edit mode</h3>
+              <p>Edit widgets from a button — rearrange and remove them in place. In 3D Settings the card now runs all the way to the ring, and every submenu opens on the card.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.88</span><span class="s">2026-11-27</span></div>
+            <div class="tl-body">
+              <h3>Voice &amp; video calls</h3>
+              <p>Every Control user gets a 7-digit number. It rides on your contact card, and the contact view's voice and video buttons connect the call over WebRTC.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.87</span><span class="s">2026-11-27</span></div>
+            <div class="tl-body">
+              <h3>Code modules</h3>
+              <p>Modules can now change how Control behaves without an app update: signed code modules load through a narrow plugin API, verified before they run. Unsigned or altered modules are refused.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.86</span><span class="s">2026-11-27</span></div>
+            <div class="tl-body">
+              <h3>Inline settings cards</h3>
+              <p>Smaller Settings cards hold every switch inline — Connections settings live in their card, no submenus. A switch flips between the 2D basic menu and the 3D rotating platform. Extreme power saver now stops animations and background work, widget adding and the widget list are fixed, and setup grants permissions from one tap.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.84</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Settings platform</h3>
+              <p>Settings becomes a rotating 3D platform: the card on top shows the centered icon's menu, cards fly in and out like a stack, and your wallpaper and theme show through.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.83</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Profile in the user menu</h3>
+              <p>Profile &amp; backup leaves the ring; the user card at the top of Settings opens identity, contacts, export, and import.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.82</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Settings ring</h3>
+              <p>Settings is now a rotating 3D ring of icon tiles. Single-destination items open their screen directly; switch groups open one panel.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.81</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Gemini in the module builder</h3>
+              <p>Google Gemini joins the shared AI key pool and builder rotation, alongside OpenAI, Grok, Perplexity, Claude, and Muse.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.80</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Clean Settings + developer mode</h3>
+              <p>Settings is one item per category with switches inside and details behind an Info button. Tap the version in About seven times to reveal Developer options with Updates, the dictionary, and Hold-anywhere.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.79</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Settings cleanup</h3>
+              <p>The main Settings light/dark switch is gone; light and dark now live in Themes with the other presets.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.78</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Themes crash fix</h3>
+              <p>Appearance code from 1.77 is guarded so a window, font, density or photo-theme failure falls back instead of crashing the app.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.77</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Themes</h3>
+              <p>The Background screen is now Themes: presets recolor text and surfaces and set the backdrop together, a theme can be built from your photo, and Display adds a transparent navigation bar, font family choices, and a 200–400 density slider.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.76</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Widget permission fix</h3>
+              <p>Widgets now bind with the id Control allocated, so the permission dialog stops canceling instantly. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.75</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Honest modules, steadier widgets and bridge</h3>
+              <p>Empty modules are refused, duplicate module entries are gone, widget permission handling is fixed, and the bridge restart checks the debugging connection before stopping a running bridge. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.74</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Muse joins the key pool</h3>
+              <p>Meta Model API keys (Muse) can now be shared and rotate with OpenAI, Grok, Perplexity, and Claude. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.73</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Widgets survive their setup screen</h3>
+              <p>A widget whose setup screen reports canceled is now kept instead of dropped. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.72</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Shared AI key pool</h3>
+              <p>Anyone can share an OpenAI, Grok, Perplexity, or Claude API key with the module builder; it rotates keys and models automatically when one stops working. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.71</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>AI key and model rotation</h3>
+              <p>The module builder rotates across API keys and models when one runs out of usage, and the admin section links to where keys are added. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.70</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Widgets receive their first draw</h3>
+              <p>The widget host now starts listening after the widget views exist, so added widgets get their first content push instead of staying blank. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.69</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Widgets render at their real size</h3>
+              <p>Widget views now receive their size options, so added widgets draw instead of staying blank. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.68</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Android widgets on the home screen</h3>
+              <p>The widgets module now turns on real Android widget hosting: tap Add widget on the home screen and pick a widget. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.67</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Pending requests show again</h3>
+              <p>Fixed the GitHub request lookup so pending module requests appear in the admin section and status badges. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.66</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Owner approval for module requests</h3>
+              <p>Module requests now wait for owner approval. The Modules screen has an owner-only admin section to approve or deny requests, and pending requests show as Waiting for approval. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.64</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Module status badges and info</h3>
+              <p>Each module now shows a status badge — Building, Completed, Installed, or Update available — and an Info view with how to use it and the builder's response. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.63</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Tap the dock to minimize</h3>
+              <p>Tapping a dock icon now minimizes that app when it is already on screen; tapping again brings it back. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.62</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Long-press the dock to close apps</h3>
+              <p>Long-pressing a dock icon now closes that app through the Deep view bridge. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.61</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Module updates apply themselves</h3>
+              <p>Installed modules now update automatically when the repository publishes a newer copy, and the dock refreshes whenever Control opens. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.60</span><span class="s">2026-11-27</span></div>
+            <div>
+              <h3>Modules install without a Control update</h3>
+              <p>Installed modules now run through a built-in module runtime: dock and popup-app modules take effect on install, with no Control update needed for new modules. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.59</span><span class="s">2026-11-26</span></div>
+            <div>
+              <h3>AI module builder and edit view</h3>
+              <p>Describe a module in the Modules screen and the GitHub builder creates it; each module now has an Edit with AI view where added details are sent as a module update for the builder to apply. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.58</span><span class="s">2026-11-26</span></div>
+            <div>
+              <h3>Auto-update test release</h3>
+              <p>A test release for proving the in-app auto-update path end to end. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.57</span><span class="s">2026-11-26</span></div>
+            <div>
+              <h3>Update hashing fix</h3>
+              <p>Updates now hash the APK while it downloads and keep update files out of the cache, so verification no longer fails when the temporary download disappears before the hash step. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.56</span><span class="s">2026-11-26</span></div>
+            <div>
+              <h3>Mesh data sharing always on</h3>
+              <p>Mobile-data sharing with the mesh is now always on, with no switch to turn it off. The phone still only advertises as a gateway while it has a working internet connection. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.55</span><span class="s">2026-11-26</span></div>
+            <div>
+              <h3>Update and mesh crash fixes</h3>
+              <p>Updates now fetch a fresh, versioned download so a stale update file cannot mismatch the APK, and mesh group creation falls back safely instead of crashing on phones that reject the persistent-group config. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.54</span><span class="s">2026-11-26</span></div>
+            <div>
+              <h3>Mesh connects automatically</h3>
+              <p>A phone sharing its connection now lets nearby Control phones join its mesh group automatically, and update verification failures name the exact stage that failed. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.53</span><span class="s">2026-11-26</span></div>
+            <div>
+              <h3>Mesh internet finds its gateway</h3>
+              <p>A phone sharing its connection now announces itself on the mesh itself, and an offline phone can find and connect to it the first time instead of only reconnecting to a phone it already knew. First pairing still needs a tap on each phone. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.52</span><span class="s">2026-11-26</span></div>
+            <div>
+              <h3>Voice plays without waking the phone</h3>
+              <p>Received walkie voice now plays right away in the background instead of waiting for the phone to wake. Updates can install themselves after verification when Android allows it, and Settings gains Modules &amp; AI requests — reviewed data modules from GitHub, plus a way to ask for fixes and features. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.51</span><span class="s">2026-11-25</span></div>
+            <div>
+              <h3>Simpler menu, voice plays itself</h3>
+              <p>The walkie menu is down to the essentials — channels, channel settings, invite, and listen for invite — with roads fully automatic. Received voice now plays on its own at full volume, even when the walkie page is not open. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.50</span><span class="s">2026-11-25</span></div>
+            <div>
+              <h3>Automatic walkie, contacts on air</h3>
+              <p>The walkie face is just the radio now — channel, talk button, and who's on air. Roads start on their own, and contacts who exchanged cards show the channel they're on so you can tune in with one tap. The old long key sound is gone; only the short sound plays. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.49</span><span class="s">2026-11-25</span></div>
+            <div>
+              <h3>Notifications for messages and talking</h3>
+              <p>New chat, DM, and walkie messages now post a notification, and someone talking on the walkie shows one ongoing “is talking” entry until they finish. Chat is also checked in the background, so messages arrive even when the app is not open. Quiet silences alerts, and nothing notifies for your own sends or messages already on screen. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.48</span><span class="s">2026-11-25</span></div>
+            <div>
+              <h3>Shorter, lower key sound</h3>
+              <p>The main key sound is now short and lower-pitched — channel and chat clips stay under a second, and the play screen leads with it. The long high sound remains only as an older-phone fallback. Phones on 1.48 still hear the 1.47 fast sound and the older slow sound. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.47</span><span class="s">2026-11-25</span></div>
+            <div>
+              <h3>Tap to exchange, invites by chat, chat that remembers</h3>
+              <p>Tap two phones back to back and both people tap Accept to exchange contact cards. Channel invites can go by chat — the key rides sealed in a DM and the sender adds the recipient to the relay room automatically. Chat keeps its history on the phone. Key sounds are faster (channel and chat clips under a second), and walkie audio streams live with near-live internet chunks. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.46</span><span class="s">2026-11-17</span></div>
+            <div>
+              <h3>ADB connects through localhost first</h3>
+              <p>Bridge starts and pairing now try localhost first and fall back to the Wi-Fi address, and the start log names which address connected. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.45</span><span class="s">2026-11-17</span></div>
+            <div>
+              <h3>Diagnostics get their own line</h3>
+              <p>The hold-anywhere diagnostic now has its own line under the row, with its own space — the status line wraps to two lines on this screen, which crowded the diagnostic out entirely in 1.44. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.44</span><span class="s">2026-11-17</span></div>
+            <div>
+              <h3>Hold-anywhere diagnostics, made visible</h3>
+              <p>The hold-anywhere row in Settings now shows two lines: the device being watched, and how many touch frames and holds the bridge has seen. The diagnostic line 1.43 added could not display — the row was capped at one line. The bridge restarts once after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.43</span><span class="s">2026-11-17</span></div>
+            <div>
+              <h3>The circle menu, fixed over other apps</h3>
+              <p>Holding still over another app now opens the circle menu. The hold detector used to wait for movement frames a still finger never sends, so the menu never appeared outside the launcher; it now checks on a timer. The ring service also restarts itself after reboots and bridge restarts, and Settings shows the watch state. The bridge restarts once after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.42</span><span class="s">2026-11-17</span></div>
+            <div>
+              <h3>Wallet, stripped to the controls</h3>
+              <p>The wallet screen no longer carries any explanatory text — just the cards, the controls, and the messages that report a result or a failure. Everything works the same. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.41</span><span class="s">2026-11-17</span></div>
+            <div>
+              <h3>Uninstall from the app drawer</h3>
+              <p>Long-pressing an app in the drawer now offers Uninstall at the bottom of the menu, using Android's own uninstall confirmation. The drawer refreshes itself when the app is gone. Control never offers to uninstall itself. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.40</span><span class="s">2026-11-17</span></div>
+            <div>
+              <h3>Wallet cards save at last</h3>
+              <p>The real reason saving a card always failed: the phone's secure key storage refuses an encryption value supplied by the app and insists on generating its own. Saving now lets the phone generate it, which is the documented way. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.39</span><span class="s">2026-11-16</span></div>
+            <div>
+              <h3>Deep view looks like Settings, with live status meters — plus a wallet fix</h3>
+              <p>The Deep controls hub now looks like the main Settings window: one button with an icon on each row, and a status header at the top with meters for memory, battery, storage, data, and processing. The wallet can now recover when its encryption key goes bad — it makes a fresh key and retries — and if saving a card still fails, the full reason shows in a readable dialog instead of a clipped message. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.38</span><span class="s">2026-11-16</span></div>
+            <div>
+              <h3>Deep view in pages, full launch answers, and flags with switches</h3>
+              <p>Deep controls is now a hub of short pages instead of one long scroll — each section on its own page, with the longer explanations behind info buttons and nothing else. When the bridge launches an app's activity, a refusal now shows Android's full answer in a readable dialog instead of a clipped toast, and an activity that's already on top counts as launched. Confirmation dialogs scroll and say less. System flags are picked one namespace at a time from a dropdown, and true/false flags get a toggle switch. After updating, restart the bridge once from Deep controls so the new bridge code is running.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.37</span><span class="s">2026-11-16</span></div>
+            <div>
+              <h3>Change history, flags by category, and a cleaner Deep view</h3>
+              <p>Every change Deep controls makes is now recorded with its previous value, so anything can be restored to the way it was — individually or all at once. System flags are listed grouped by category with a long-press menu to change or reset each one, and one action resets all flags to their recorded defaults. The processes list offers enable and disable from its long-press menu. And Deep view itself is now one clean scrolling view with the explanations tucked behind info buttons. No bridge restart needed after updating.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.36</span><span class="s">2026-11-16</span></div>
+            <div>
+              <h3>Protected packages: disabling system-critical apps, with the guardrails on</h3>
+              <p>A new Protected packages switch in Deep controls — off by default, strong-confirmed to enable — allows disable and enable on system-critical packages, with a strong confirmation per action naming exactly what will break and how to undo it. Force-stop, clear-data, uninstall, and suspend stay refused either way, and Control itself can never be disabled: that would remove the only tool that can re-enable it. After updating, restart the bridge once from Deep controls so the new bridge code is running.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.35</span><span class="s">2026-11-16</span></div>
+            <div>
+              <h3>The bridge expansion: everything adb can do, governed</h3>
+              <p>Seven new Deep controls sections cover the rest of what the shell bridge can reach: uninstall-for-user with Restore, APK install from a file you pick, suspend, cache trimming; display size, density, and overscan with one-tap Reset to the recorded originals, an eight-key governed settings editor, and night mode; key presses, taps, swipes, and typed text; screenshots and screen recordings; Doze and battery simulation, standby buckets, and run-a-job; device flags, saved Wi-Fi networks, and users; fixed-menu dumpsys, a live log tail, and bugreports. Non-exported activities can now launch through the bridge too. After updating, restart the bridge once from Deep controls so the new bridge code is running.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.34</span><span class="s">2026-11-16</span></div>
+            <div>
+              <h3>Running processes: system vs the ones you can control</h3>
+              <p>The Running processes list now sorts itself at a tap: All, Can control, or System. “Can control” shows exactly the processes whose long-press menu offers Kill and Disable — the rest, system processes and protected ones, sit under System, with the counts of each group in the status line. No bridge restart needed for this update.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.33</span><span class="s">2026-11-16</span></div>
+            <div>
+              <h3>Deep controls, rebuilt for one-thumb use</h3>
+              <p>The wall of text is now compact sections that open with a tap — nothing removed. A new Running processes list shows what is actually running, and long-pressing a process offers Details, Kill, and Disable or Enable through the same governed, audited controls. And disabling an app finally works: the bridge now uses the per-user disable the shell user is allowed, and reports honestly when Android refuses. After updating, restart the bridge once from Deep controls so the new bridge code is running.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.32</span><span class="s">2026-11-16</span></div>
+            <div>
+              <h3>Every message encoded — and you can see the code</h3>
+              <p>Every message now travels in the dictionary shorthand, short ones included, with no per-message header — the shape of the message itself says to decode it. Long-press any message in a walkie or chat thread and choose “View encoded message” to see the coded form exactly as it went over the wire, with its size against the original. Messages from older versions still read fine, but both phones need 1.32 to exchange new messages.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.31</span><span class="s">2026-11-16</span></div>
+            <div>
+              <h3>A Cameras page for network cameras</h3>
+              <p>A new page shows your network cameras as a grid of snapshots that refresh on their own, with live view where a camera offers it. Scan finds cameras on the Wi-Fi or hotspot (mDNS, ONVIF, and a bounded subnet sweep), or add one by hand. Passwords are stored encrypted on the phone only and never leave it except to the camera itself. A camera that stops answering keeps its last picture, grayed, with the time it went quiet. And the hotspot phone can share its cameras with nearby Control phones — off by default, pictures only, never addresses or passwords.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.30</span><span class="s">2026-11-16</span></div>
+            <div>
+              <h3>Learned words flow back to the shared dictionary</h3>
+              <p>Words the phone learns are now proposed to the shared dictionary through the relay, in batches of at most one an hour, and merged into the GitHub dictionary by an off-phone job — never by the phone itself. Once a learned word is merged, every phone picks it up on its next dictionary check and starts using the short base code for it, while older messages coded the old way still read fine.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.29</span><span class="s">2026-11-16</span></div>
+            <div>
+              <h3>The full dictionary, and words the phone learns</h3>
+              <p>The shorthand dictionary grew from 1,200 words to 370,164, fetched from GitHub in the background and verified before use — rare words now shrink too. The phone also learns new words from messages it sends and receives, and teaches them to each conversation once, so the next message can use the short code. In this version learned words stayed on the phone; 1.30 changes that.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.28</span><span class="s">2026-11-16</span></div>
+            <div>
+              <h3>Messages in shorthand</h3>
+              <p>Walkie texts and chat messages now travel word-coded: common words shrink to a two-byte code from a shared 1,200-word dictionary, so messages cost about a third less data on the mesh, Bluetooth, and the relay. Phones on older versions still see the text — longer messages arrive as printable shorthand instead.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.27</span><span class="s">2026-11-16</span></div>
+            <div>
+              <h3>Updates inside the app</h3>
+              <p>Control now updates itself: it checks this page for a new version, downloads it only when asked, verifies the checksum and the signing key, and hands it to Android's installer. This entry also catches the page up — versions 1.6 through 1.26 shipped as direct installs while the page still served 1.5, carrying the walkie radio face, mesh sharing, audio key exchange, and NFC-triggered listening.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.5</span><span class="s">2026-11-10</span></div>
+            <div>
+              <h3>Chat as a page</h3>
+              <p>Chat joined the pager as a fourth slide — Browser, Home, Walkie, Chat — and the profile-key text moved into a “?” popup on the chat header. The browser toolbar buttons and homepage were fixed too.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.4</span><span class="s">2026-11-10</span></div>
+            <div>
+              <h3>One TLS stack for pairing and connect</h3>
+              <p>Pairing and the bridge connect now share a single TLS implementation, so the bridge start stops failing where the old connect path did. No interface changes.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.3</span><span class="s">2026-11-10</span></div>
+            <div>
+              <h3>Our own relay</h3>
+              <p>Matrix is gone: chat and the walkie internet road run on the Control Relay — no accounts, sealed messages, ciphertext-only storage. The app wears this page's design, the layout went spatial (Browser left, Walkie right, Apps from the bottom), and the bridge start was hardened with staged logging and a Diagnose action after a field report from a split-install phone.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.2</span><span class="s">2026-11-10</span></div>
+            <div>
+              <h3>Real pairing, circle menu, Connections</h3>
+              <p>In-app wireless pairing implemented for real — it paired successfully with a real phone that same evening. Private-channel join codes became a first-class flow, QR pinned to the radio screen. Navigation became tiny page icons plus the long-press circle menu; the dock disappeared. Connections screen and the Android-style Settings with backgrounds arrived.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.1</span><span class="s">2026-11-10</span></div>
+            <div>
+              <h3>Pages, admin, first pairing steps</h3>
+              <p>Browser, Walkie, and Apps became swipeable pages of the home screen. A found-and-fixed bug had made app lists untappable. Added the set-as-default-home flow and device admin (real SMS lock, two-step device wipe), plus the first computer-free bridge-start machinery.</p>
+            </div>
+          </div><div class="tl-item">
+            <div class="tl-ver"><span class="v">v1.0</span><span class="s">2026-11-10</span></div>
+            <div>
+              <h3>The full stack</h3>
+              <p>Calm launcher, notification control, the DNS ad filter, built-in browser with Reader mode, chat, the encrypted portable profile, the 50-channel walkie-talkie over four roads, SMS remote control, the Activity screen, and the governed shell bridge.</p>
+            </div>
+          </div></div></div></main><footer class="animated-footer"><div class="footer-scene" aria-hidden="true"><div class="footer-sun"></div><svg class="footer-mtn left" viewBox="0 0 600 220" preserveAspectRatio="none"><path d="M0 220 L140 80 L260 150 L390 40 L600 220Z" fill="#315c4d"/></svg><svg class="footer-mtn right" viewBox="0 0 600 220" preserveAspectRatio="none"><path d="M0 220 L160 130 L300 50 L430 150 L600 220Z" fill="#2b5145"/></svg><svg class="footer-grass" viewBox="0 0 1200 100" preserveAspectRatio="none"><g fill="#3f9d63"><path d="M40 100 C46 58 38 30 26 4 C50 34 58 64 58 100Z"/><path d="M180 100 C186 54 178 28 164 2 C190 32 198 62 198 100Z"/><path d="M360 100 C366 60 358 34 346 8 C370 38 378 66 378 100Z"/><path d="M560 100 C566 56 558 30 544 4 C570 34 578 64 578 100Z"/><path d="M760 100 C766 60 758 34 746 8 C770 38 778 66 778 100Z"/><path d="M960 100 C966 54 958 28 944 2 C970 32 978 62 978 100Z"/><path d="M1120 100 C1126 62 1118 38 1108 12 C1130 42 1138 68 1138 100Z"/></g></svg></div><div class="footer-links"><span class="mono">Control — root-style Android control without rooting</span><a href="guide.html">Guide</a><a href="deep-view.html">Deep View</a><a href="changelog.html">Changelog</a><a href="root-without-rooting.html">Root without rooting</a><span>Part of the eyeKnow family · <a href="https://eyeknow.app">eyeknow.app</a></span></div></footer><script src="app.js" defer></script></body></html>

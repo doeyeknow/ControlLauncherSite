@@ -181,3 +181,54 @@
     restart();
   }
 })();
+
+// eyeKnow-style scene, menu, parallax, and reveals.
+(function () {
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function addStars(root, count) {
+    if (!root) return;
+    for (var i = 0; i < count; i++) {
+      var s = document.createElement("span");
+      s.className = "galaxy-star" + (Math.random() > .82 ? " bright" : "");
+      var size = Math.random() > .85 ? 3 : (Math.random() > .5 ? 2 : 1);
+      s.style.width = size + "px"; s.style.height = size + "px";
+      s.style.left = (Math.random() * 100) + "%"; s.style.top = (Math.random() * 100) + "%";
+      s.style.animationDelay = (Math.random() * 3) + "s"; s.style.animationDuration = (2 + Math.random() * 3) + "s";
+      root.appendChild(s);
+    }
+  }
+  document.querySelectorAll("[data-stars]").forEach(function (el) { addStars(el, Number(el.getAttribute("data-stars")) || 90); });
+  var scene = document.querySelector(".home-scene");
+  var heroInner = document.querySelector(".hero-inner");
+  function updateScene() {
+    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    var p = Math.min(1, Math.max(0, window.scrollY / max));
+    if (scene) scene.style.setProperty("--p", reduced ? ".85" : String(p));
+    if (heroInner && !reduced) heroInner.style.transform = "translateY(" + Math.min(70, window.scrollY * .12) + "px)";
+  }
+  updateScene();
+  window.addEventListener("scroll", updateScene, { passive: true });
+  window.addEventListener("resize", updateScene);
+  var overlay = document.getElementById("site-menu");
+  var openBtn = document.getElementById("site-menu-open");
+  var closeBtn = document.getElementById("site-menu-close");
+  function setMenu(open) {
+    if (!overlay) return;
+    overlay.classList.toggle("open", open);
+    overlay.setAttribute("aria-hidden", String(!open));
+    if (openBtn) openBtn.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  if (openBtn) openBtn.addEventListener("click", function () { setMenu(true); });
+  if (closeBtn) closeBtn.addEventListener("click", function () { setMenu(false); });
+  if (overlay) overlay.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  if (!reduced && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("fx-on");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("fx-in"); io.unobserve(en.target); } });
+    }, { threshold: .12 });
+    document.querySelectorAll("body>section,.feature-card,.step,.tl-item").forEach(function (el) { io.observe(el); });
+  }
+})();
