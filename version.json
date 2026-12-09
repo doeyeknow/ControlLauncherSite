@@ -1,7 +1,7 @@
 {
-  "apk": "control-launcher-3.40.apk",
-  "sha256": "888151c202b9064331cd6db9aad2cfd8c767b5eea81abfeaa7fa81eddae2b3e1",
+  "apk": "control-launcher-3.41.apk",
+  "sha256": "e99fb82badf5988ff7b190bc0a84d731ef6390002b65bb841f75888d5818815f",
   "size": 25161889,
-  "versionCode": 245,
-  "versionName": "3.40"
+  "versionCode": 246,
+  "versionName": "3.41"
 }
