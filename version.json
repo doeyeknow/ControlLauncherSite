@@ -1,7 +1,1 @@
-{
-  "apk": "control-launcher-3.70.apk",
-  "sha256": "e20fa424e42bd1b0ce7d33123005778deb4bb75ef8381136eb3767eb8f1650d6",
-  "size": 25378977,
-  "versionCode": 275,
-  "versionName": "3.70"
-}
+{"apk":"control-launcher-3.71.apk","patches":[{"fromSha256":"e20fa424e42bd1b0ce7d33123005778deb4bb75ef8381136eb3767eb8f1650d6","fromVersionCode":275,"patch":"control-3.70-to-3.71.patch","patchSha256":"27f8cc2e2466ae2cf74afd404b051a497fd0a46fbc7bcfb77ece0a0cc531209e","patchSize":4110171}],"sha256":"d19ee341bdfdb4a0c5eef5c303c8fb1b093e7f6a03cf94312d0fcbee442d122d","size":25383073,"versionCode":276,"versionName":"3.71"}
