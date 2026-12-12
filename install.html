@@ -4,11 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Install Control Launcher on an Android phone straight from Chrome or Edge over USB (WebUSB ADB) — no desktop ADB install needed. Or provision a fresh phone as device owner with a QR code." />
+    <meta name="description" content="Install Control Launcher on an Android phone straight from Chrome or Edge over USB (WebUSB ADB), connect over wireless ADB, or provision a fresh phone as device owner with a QR code." />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://launcher.eyeknow.app/install.html" />
     <link rel="icon" href="data:," />
-    <title>Install Control — WebUSB installer &amp; QR provisioning</title>
+    <title>Install Control — USB &amp; wireless ADB installer, QR provisioning</title>
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="install.css" />
     <!-- QR rendering only. The ADB installer itself is hand-written in
@@ -51,6 +51,7 @@
         saves its ADB host key in IndexedDB so the phone only asks once.
       </div>
 
+      <div id="device-detect" class="inst-detect" hidden></div>
       <div id="browser-warning" class="inst-warning" hidden></div>
 
       <section class="inst-card" aria-label="USB install">
@@ -142,6 +143,60 @@
         </div>
       </section>
 
+
+      <section class="inst-card" aria-label="Wireless ADB install">
+        <h2>Connect over wireless ADB</h2>
+        <p>
+          No cable: on the phone open <b>Developer options → Wireless
+          debugging</b>, turn it on, and tap <b>Pair device with pairing
+          code</b>. The phone shows an IP address, a pairing port, and a
+          6-digit code. Enter them here, plus the separate
+          <b>connect port</b> shown on the Wireless debugging screen
+          (pairing and connect ports are different, and both change).
+          Phone and computer must be on the same Wi-Fi network.
+        </p>
+        <p class="inst-note" id="wireless-limit">
+          Exact browser limit: a normal web page cannot open a raw TCP
+          connection, and wireless debugging speaks TLS over raw TCP — so
+          this page cannot pair by itself in a stock browser. What it does
+          do: if this browser exposes raw sockets (Direct Sockets, e.g. an
+          Isolated Web App or flagged Chromium), <b>Connect wirelessly</b>
+          below talks ADB to the phone directly (legacy
+          <span class="mono">adb tcpip</span> port). Otherwise it builds the
+          exact <span class="mono">adb pair</span> /
+          <span class="mono">adb connect</span> / install commands for your
+          computer's ADB — copy, paste, done. The pairing code is used only
+          to build that command in this tab; it is never sent anywhere or
+          stored.
+        </p>
+        <div class="inst-fields">
+          <label>Phone IP address
+            <input id="wifi-ip" inputmode="decimal" placeholder="192.168.1.42" autocomplete="off" />
+          </label>
+          <label>Pairing port
+            <input id="wifi-pair-port" inputmode="numeric" placeholder="37123" autocomplete="off" />
+          </label>
+          <label>Pairing code
+            <input id="wifi-pair-code" inputmode="numeric" placeholder="123456" autocomplete="off" />
+          </label>
+          <label>Connect port
+            <input id="wifi-connect-port" inputmode="numeric" placeholder="5555 or shown port" autocomplete="off" />
+          </label>
+        </div>
+        <div class="inst-actions">
+          <button id="btn-wifi-connect" class="inst-btn" type="button">Connect wirelessly</button>
+          <button id="btn-wifi-commands" class="inst-btn inst-btn-secondary" type="button">Build adb commands</button>
+          <button id="btn-wifi-copy" class="inst-btn inst-btn-secondary" type="button" disabled>Copy commands</button>
+        </div>
+        <pre id="wifi-commands" class="inst-commands" hidden></pre>
+        <p class="inst-note">
+          Already paired this computer before? Skip the pairing fields —
+          just IP + connect port. Tip: connect once over USB above with
+          “Enable wireless debugging” ticked and this page fills in the
+          phone's Wi-Fi IP for you.
+        </p>
+      </section>
+
       <section class="inst-card" aria-label="Log">
         <h2>Log</h2>
         <div id="log" aria-live="polite"></div>
@@ -212,6 +267,14 @@
           <li><b>No RSA prompt on the phone:</b> the screen must be unlocked.
             If you denied it before, use “Revoke USB debugging
             authorizations” in Developer options, unplug, replug, reconnect.</li>
+          <li><b>Wireless pair/connect refused:</b> pairing and connect
+            ports differ and rotate — re-read both from the phone's Wireless
+            debugging screen, keep the pairing dialog open while pairing,
+            and make sure phone and computer share one Wi-Fi network (guest
+            networks often isolate clients). A refused raw-socket connect
+            here usually means the port is the TLS wireless-debugging port,
+            which a browser page cannot speak; use the generated
+            <span class="mono">adb</span> commands for that port.</li>
           <li><b>Install Failure in the log:</b> the exact
             <span class="mono">Failure [INSTALL_…]</span> reason from the phone
             is printed verbatim — that string is the thing to search or report.</li>

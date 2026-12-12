@@ -533,12 +533,16 @@ function AdbConnection(device, iface, endpointIn, endpointOut, log) {
   this._readerRunning = false;
   this._closed = false;
   this._sendChain = Promise.resolve(); // serialize transferOut calls
+  // Optional non-USB transport (wireless raw socket): {send(bytes),
+  // readable, close()}. When set, device/iface/endpoints are unused.
+  this._transport = null;
 }
 
 AdbConnection.prototype._sendPacket = function (command, arg0, arg1, payload) {
   var packet = encodePacket(command, arg0, arg1, payload || new Uint8Array(0));
   var self = this;
   var run = this._sendChain.then(function () {
+    if (self._transport) return self._transport.send(packet);
     return self.device.transferOut(self.endpointOut, packet).then(function (result) {
       if (result.status !== 'ok') {
         throw new Error('USB transferOut status: ' + result.status);
@@ -591,9 +595,50 @@ AdbConnection.prototype._failAll = function (err) {
   });
 };
 
+AdbConnection.prototype._ingest = function (data) {
+  if (data.length) this._rxBuffer = concatBytes(this._rxBuffer, data.slice());
+  while (this._rxBuffer.length >= 24) {
+    var header = decodeHeader(this._rxBuffer);
+    if (!header.magicOk) {
+      throw new Error('ADB packet magic mismatch (command ' +
+        commandName(header.command) + '); stream is desynchronized');
+    }
+    if (header.length > 16 * 1024 * 1024) {
+      throw new Error('ADB packet length implausible: ' + header.length);
+    }
+    if (this._rxBuffer.length < 24 + header.length) break;
+    var payload = this._rxBuffer.subarray(24, 24 + header.length).slice();
+    this._rxBuffer = this._rxBuffer.slice(24 + header.length);
+    if (adbChecksum(payload) !== header.checksum) {
+      this._log('Warning: ADB checksum mismatch on ' +
+        commandName(header.command) + ' packet.', 'warn');
+    }
+    this._dispatch(header, payload);
+  }
+};
+
 AdbConnection.prototype._readerLoop = function () {
   var self = this;
   this._readerRunning = true;
+  if (this._transport) {
+    var reader = this._transport.readable.getReader();
+    var pump = function () {
+      if (self._closed) { self._readerRunning = false; return Promise.resolve(); }
+      return reader.read().then(function (result) {
+        if (result.done) throw new Error('wireless socket closed by phone');
+        if (result.value && result.value.length) self._ingest(result.value);
+        return pump();
+      });
+    };
+    pump().catch(function (err) {
+      self._readerRunning = false;
+      if (!self._closed) {
+        self._log('Wireless reader stopped: ' + err.message, 'error');
+        self._failAll(err);
+      }
+    });
+    return;
+  }
   function step() {
     if (self._closed) { self._readerRunning = false; return Promise.resolve(); }
     return self.device.transferIn(self.endpointIn, 65536).then(function (result) {
@@ -605,28 +650,9 @@ AdbConnection.prototype._readerLoop = function () {
         throw new Error('USB transferIn status: ' + result.status);
       }
       var data = new Uint8Array(result.data.buffer, result.data.byteOffset, result.data.byteLength);
-      if (data.length) self._rxBuffer = concatBytes(self._rxBuffer, data.slice());
-      // Parse as many whole ADB packets as the buffer now holds.
       // Bulk transfers do not guarantee ADB packet boundaries, so
       // this stream reassembly is required, not optional.
-      while (self._rxBuffer.length >= 24) {
-        var header = decodeHeader(self._rxBuffer);
-        if (!header.magicOk) {
-          throw new Error('ADB packet magic mismatch (command ' +
-            commandName(header.command) + '); stream is desynchronized');
-        }
-        if (header.length > 16 * 1024 * 1024) {
-          throw new Error('ADB packet length implausible: ' + header.length);
-        }
-        if (self._rxBuffer.length < 24 + header.length) break;
-        var payload = self._rxBuffer.subarray(24, 24 + header.length).slice();
-        self._rxBuffer = self._rxBuffer.slice(24 + header.length);
-        if (adbChecksum(payload) !== header.checksum) {
-          self._log('Warning: ADB checksum mismatch on ' +
-            commandName(header.command) + ' packet.', 'warn');
-        }
-        self._dispatch(header, payload);
-      }
+      self._ingest(data);
       return step();
     }).catch(function (err) {
       self._readerRunning = false;
@@ -819,6 +845,7 @@ AdbConnection.prototype.disconnect = function () {
   var streams = Array.from(this._streams.values());
   return Promise.all(streams.map(function (s) { return s.close(); }))
     .then(function () {
+      if (self._transport) return self._transport.close();
       return self.device.releaseInterface(self.interfaceNumber).catch(function () {});
     })
     .then(function () {
@@ -884,10 +911,78 @@ if (typeof module !== 'undefined' && module.exports) {
     signAuthToken: signAuthToken,
     encodeSyncPacket: encodeSyncPacket,
     encodeSyncDone: encodeSyncDone,
+    validateWirelessFields: validateWirelessFields,
+    buildWirelessCommands: buildWirelessCommands,
+    detectDeviceContext: detectDeviceContext,
     bytesToBigInt: bytesToBigInt,
     modPow: modPow,
     modInv: modInv,
     base64UrlDecode: base64UrlDecode
+  };
+}
+
+
+/* ----- wireless ADB + same-device detection (pure, node-testable) ----- */
+
+function validateWirelessFields(f) {
+  var errors = [];
+  var ip = String(f.ip || '').trim();
+  var pairPort = String(f.pairPort || '').trim();
+  var pairCode = String(f.pairCode || '').trim();
+  var connectPort = String(f.connectPort || '').trim();
+  var ipOk = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.test(ip) &&
+    ip.split('.').every(function (o) { return Number(o) <= 255; });
+  if (!ipOk) errors.push('Enter the phone IP address from the Wireless debugging screen (like 192.168.1.42).');
+  function portOk(v) { return /^\d{1,5}$/.test(v) && Number(v) >= 1 && Number(v) <= 65535; }
+  if (pairPort && !portOk(pairPort)) errors.push('Pairing port must be a number 1-65535.');
+  if (pairCode && !/^\d{6}$/.test(pairCode)) errors.push('Pairing code is the 6 digits on the phone.');
+  if (pairPort && !pairCode) errors.push('Pairing port given but no pairing code — add the 6-digit code, or clear the pairing port if already paired.');
+  if (pairCode && !pairPort) errors.push('Pairing code given but no pairing port — both are on the phone pairing dialog.');
+  if (connectPort && !portOk(connectPort)) errors.push('Connect port must be a number 1-65535.');
+  if (!connectPort && !pairPort) errors.push('Enter at least the connect port (Wireless debugging screen), or pairing port + code.');
+  return { ok: errors.length === 0, errors: errors,
+    ip: ip, pairPort: pairPort, pairCode: pairCode, connectPort: connectPort };
+}
+
+function buildWirelessCommands(f, apkUrl) {
+  var lines = [];
+  if (f.pairPort) lines.push('adb pair ' + f.ip + ':' + f.pairPort + ' ' + f.pairCode);
+  var target = f.ip + ':' + (f.connectPort || '<connect-port>');
+  lines.push('adb connect ' + target);
+  lines.push('curl -LO ' + apkUrl);
+  lines.push('adb -s ' + target + ' install -r -d control-launcher.apk');
+  lines.push('adb -s ' + target + ' shell cmd role add-role-holder android.app.role.HOME app.control.launcher');
+  return lines.join('\n');
+}
+
+/*
+ * Same-device detection: is this page running on the phone it would
+ * install onto, another phone, or a desktop? Signals: UA-CH mobile/
+ * platform when present, UA string, touch points. WebUSB presence is
+ * reported separately — desktop Chrome/Edge has it, phone browsers
+ * effectively never expose a usable ADB host road to themselves.
+ */
+function detectDeviceContext(nav) {
+  nav = nav || {};
+  var ua = String(nav.userAgent || '');
+  var uaData = nav.userAgentData || null;
+  var platform = (uaData && uaData.platform) || nav.platform || '';
+  var mobileHint = uaData && typeof uaData.mobile === 'boolean' ? uaData.mobile : null;
+  var isAndroid = /Android/i.test(ua) || /Android/i.test(platform);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+    (/Mac/i.test(platform) && (nav.maxTouchPoints || 0) > 1);
+  var isPhone = mobileHint === true || isAndroid || /iPhone|iPod/i.test(ua) ||
+    /Mobile/i.test(ua);
+  var kind = isAndroid ? 'android-phone' : isIOS ? 'ios-device'
+    : isPhone ? 'phone' : 'desktop';
+  return {
+    kind: kind,
+    isAndroid: isAndroid,
+    isIOS: isIOS,
+    isPhone: isPhone,
+    hasWebUsb: !!nav.usb,
+    hasRawSockets: typeof TCPSocket !== 'undefined',
+    platform: platform || '(unknown)'
   };
 }
 
@@ -958,6 +1053,8 @@ if (typeof document !== 'undefined') {
       $('btn-download').disabled = state.busy;
       $('btn-install').disabled = state.busy || !state.conn || !state.apkBytes;
       $('btn-forget-key').disabled = state.busy;
+      var wifiBtn = $('btn-wifi-connect');
+      if (wifiBtn) wifiBtn.disabled = state.busy || !!state.conn;
     }
 
     function setBusy(busy) {
@@ -1092,13 +1189,19 @@ if (typeof document !== 'undefined') {
           props['ro.product.model'] + ' (' + (props['ro.product.device'] || '?') + ')');
       }
       var cmd = 'getprop ro.product.manufacturer; getprop ro.product.model; ' +
-        'getprop ro.product.device; getprop ro.build.version.release; getprop ro.build.version.sdk';
+        'getprop ro.product.device; getprop ro.build.version.release; getprop ro.build.version.sdk; ' +
+        'ip -o -4 addr show wlan0 2>/dev/null | head -1';
       log('$ shell ' + cmd);
       return conn.shell(cmd, 30000).then(function (out) {
         logBlock('getprop output:', out);
         var lines = out.replace(/\r/g, '').trim().split('\n');
         var summary = $('device-summary');
         summary.hidden = false;
+        var ipMatch = (lines[5] || '').match(/inet (\d+\.\d+\.\d+\.\d+)/);
+        if (ipMatch && !$('wifi-ip').value) {
+          $('wifi-ip').value = ipMatch[1];
+          log('Phone Wi-Fi IP ' + ipMatch[1] + ' filled into the wireless section.');
+        }
         summary.textContent = 'Connected: ' + [lines[0], lines[1]].filter(Boolean).join(' ') +
           (lines[2] ? ' (' + lines[2] + ')' : '') +
           (lines[3] ? ' — Android ' + lines[3] : '') +
@@ -1391,14 +1494,171 @@ if (typeof document !== 'undefined') {
       box.textContent = 'QR generation failed for this payload; use the payload text below.';
     }
 
+
+    /* ----- same-device detection ----- */
+
+    function showDeviceDetection() {
+      var ctx = detectDeviceContext(navigator);
+      var el = $('device-detect');
+      var html;
+      if (ctx.kind === 'android-phone') {
+        html = '<b>You are on an Android phone</b> — likely the very phone ' +
+          'Control would install onto. A phone browser cannot ADB-install ' +
+          'onto itself (no WebUSB host road to its own ADB interface), so ' +
+          'use one of these instead: <a href="control-launcher.apk" download>download ' +
+          'the APK on this phone</a> and open it to install; open this page ' +
+          'on a computer and connect this phone over USB or wireless ADB ' +
+          'below; or, on a fresh phone, scan the QR code below from ' +
+          'another screen during first setup.';
+      } else if (ctx.kind === 'ios-device') {
+        html = '<b>You are on an iPhone/iPad.</b> Control for Android ' +
+          'installs from a desktop browser — open this page on a computer ' +
+          'and connect the Android phone over USB or wireless ADB. ' +
+          '(Control for iPhone is a separate companion; see the home page.)';
+      } else if (ctx.isPhone) {
+        html = '<b>You appear to be on a phone.</b> The USB installer needs ' +
+          'Chrome/Edge on a desktop computer; on this device, download the ' +
+          'APK directly or use the wireless commands below from a computer.';
+      } else if (ctx.hasWebUsb) {
+        html = '<b>Desktop browser with WebUSB detected</b> — you can ' +
+          'install onto a connected Android phone right here, over USB ' +
+          'below or wireless ADB further down.' +
+          (ctx.hasRawSockets ? ' This browser also exposes raw sockets, so wireless connect can talk to the phone directly.' : '');
+      } else {
+        html = '<b>Desktop browser without WebUSB</b> (' + ctx.platform + '). ' +
+          'USB install needs Chrome or Edge; the wireless section below can ' +
+          'still build the exact adb pair/connect/install commands for ' +
+          'this computer.';
+      }
+      el.innerHTML = html;
+      el.hidden = false;
+      log('Device detection: ' + ctx.kind + ', platform ' + ctx.platform +
+        ', WebUSB ' + (ctx.hasWebUsb ? 'yes' : 'no') +
+        ', raw sockets ' + (ctx.hasRawSockets ? 'yes' : 'no') + '.');
+      return ctx;
+    }
+
+    /* ----- wireless ADB ----- */
+
+    function wirelessFields() {
+      return validateWirelessFields({
+        ip: $('wifi-ip').value,
+        pairPort: $('wifi-pair-port').value,
+        pairCode: $('wifi-pair-code').value,
+        connectPort: $('wifi-connect-port').value
+      });
+    }
+
+    function showWirelessCommands(f) {
+      var apkUrl = new URL('control-launcher.apk', window.location.href).href;
+      var text = buildWirelessCommands(f, apkUrl);
+      var pre = $('wifi-commands');
+      pre.textContent = text;
+      pre.hidden = false;
+      $('btn-wifi-copy').disabled = false;
+      return text;
+    }
+
+    function buildCommands() {
+      var f = wirelessFields();
+      if (!f.ok) { f.errors.forEach(function (e) { log(e, 'error'); }); return; }
+      showWirelessCommands(f);
+      log('Wireless commands built. Run them in a terminal with Android ' +
+        'platform-tools (adb) installed, phone and computer on the same ' +
+        'Wi-Fi. Keep the phone pairing dialog open for the pair step.');
+      if (!f.connectPort) {
+        log('No connect port entered: after pairing, read the connect port ' +
+          'from the Wireless debugging screen and replace <connect-port>.', 'warn');
+      }
+    }
+
+    function connectWireless() {
+      var f = wirelessFields();
+      if (!f.ok) { f.errors.forEach(function (e) { log(e, 'error'); }); return; }
+      if (!f.connectPort) {
+        log('Wireless connect needs the connect port (separate from the ' +
+          'pairing port, shown on the Wireless debugging screen).', 'error');
+        showWirelessCommands(f);
+        return;
+      }
+      if (typeof TCPSocket === 'undefined') {
+        log('This browser cannot open raw TCP sockets, so this page cannot ' +
+          'speak wireless ADB directly (wireless debugging is TLS over raw ' +
+          'TCP; fetch/WebSocket cannot carry it, and Direct Sockets is ' +
+          'limited to Isolated Web Apps / flagged Chromium). Use the adb ' +
+          'commands below instead — they do the same job from this ' +
+          'computer.', 'warn');
+        showWirelessCommands(f);
+        return;
+      }
+      setBusy(true);
+      setStep('connect', 'active');
+      log('Opening raw TCP socket to ' + f.ip + ':' + f.connectPort + ' …');
+      var socket;
+      try {
+        socket = new TCPSocket(f.ip, Number(f.connectPort));
+      } catch (err) {
+        setBusy(false);
+        fail('connect', err);
+        showWirelessCommands(f);
+        return;
+      }
+      socket.opened.then(function (info) {
+        var writer = info.writable.getWriter();
+        var conn = new AdbConnection(null, 0, 0, 0, log);
+        conn._transport = {
+          readable: info.readable,
+          send: function (bytes) { return writer.write(bytes); },
+          close: function () {
+            try { writer.releaseLock(); } catch (e) {}
+            return socket.close().catch(function () {});
+          }
+        };
+        return loadOrCreateHostKey(log).then(function (jwk) {
+          setStep('authorize', 'active');
+          return conn.connect(jwk, function () {
+            log('>>> Watch the phone for an authorization prompt.', 'warn');
+          }).then(function () {
+            state.conn = conn;
+            state.device = null;
+            setStep('connect', 'done');
+            setStep('authorize', 'done');
+            log('Wireless ADB connected to ' + f.ip + ':' + f.connectPort +
+              '. Download the APK and install as usual.', 'ok');
+            return identifyDevice(conn);
+          });
+        });
+      }).then(function () {
+        setBusy(false);
+      }).catch(function (err) {
+        fail('connect', err);
+        log('If that port is the TLS wireless-debugging port, a browser ' +
+          'socket cannot complete its handshake — the legacy plaintext ' +
+          'road is `adb tcpip 5555` over USB once, then connect to port ' +
+          '5555. Otherwise use the adb commands below.', 'warn');
+        showWirelessCommands(f);
+        setBusy(false);
+      });
+    }
+
     /* ----- wiring ----- */
 
     document.addEventListener('DOMContentLoaded', function () {
+      showDeviceDetection();
       checkBrowser();
       renderQr();
       $('btn-connect').addEventListener('click', function () { connect(false); });
       $('btn-connect-all').addEventListener('click', function () { connect(true); });
       $('btn-disconnect').addEventListener('click', disconnect);
+      $('btn-wifi-connect').addEventListener('click', connectWireless);
+      $('btn-wifi-commands').addEventListener('click', buildCommands);
+      $('btn-wifi-copy').addEventListener('click', function () {
+        navigator.clipboard.writeText($('wifi-commands').textContent).then(function () {
+          log('Wireless adb commands copied.');
+        }).catch(function () {
+          log('Clipboard copy failed; select the commands manually.', 'warn');
+        });
+      });
       $('btn-download').addEventListener('click', downloadApk);
       $('btn-install').addEventListener('click', install);
       $('btn-forget-key').addEventListener('click', function () {
