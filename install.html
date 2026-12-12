@@ -9,13 +9,15 @@
     <link rel="canonical" href="https://launcher.eyeknow.app/install.html" />
     <link rel="icon" href="data:," />
     <title>Install Control — USB &amp; wireless ADB installer, QR provisioning</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="install.css" />
+    <link rel="stylesheet" href="style.css?v=20261212b" />
+    <link rel="stylesheet" href="install.css?v=20261212b" />
     <!-- QR rendering only. The ADB installer itself is hand-written in
          install.js with no library dependency; if this CDN script fails
          to load, the copyable payload text below still works. -->
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-    <script defer src="install.js"></script>
+    <!-- Cache-busted: a stale cached install.js paired with fresh HTML
+         (or vice versa) must never leave the detection banner hidden. -->
+    <script defer src="install.js?v=20261212b"></script>
   </head>
   <body>
     <div class="inst-topbar">
@@ -51,7 +53,86 @@
         saves its ADB host key in IndexedDB so the phone only asks once.
       </div>
 
-      <div id="device-detect" class="inst-detect" hidden></div>
+      <!-- Visible by default with a static fallback: even if install.js
+           is stale, blocked, or errors, this banner says something true
+           instead of staying hidden. The inline script below refines it
+           immediately; install.js then adds USB device presence. -->
+      <div id="device-detect" class="inst-detect" role="status">
+        <b>Detecting this device…</b> If this message stays, your browser
+        blocked the page scripts — the roads still work: on an Android
+        phone <a href="control-launcher.apk" download>download the APK
+        directly</a>; on a computer use Chrome/Edge and the USB or
+        wireless sections below.
+      </div>
+      <script>
+      (function () {
+        var el = document.getElementById('device-detect');
+        if (!el) return;
+        function render(kind, platform, hasUsb) {
+          var html;
+          if (kind === 'android-phone') {
+            html = '<b>You are on an Android phone</b> — likely the very phone ' +
+              'Control would install onto. A phone browser cannot ADB-install ' +
+              'onto itself, so <a href="control-launcher.apk" download>download ' +
+              'the APK on this phone</a> and open it, or open this page on a ' +
+              'computer and connect this phone over USB or wireless ADB below.';
+          } else if (kind === 'ios-device') {
+            html = '<b>You are on an iPhone/iPad.</b> Control for Android ' +
+              'installs from a desktop browser — open this page on a computer ' +
+              'and connect the Android phone over USB or wireless ADB.';
+          } else if (kind === 'phone') {
+            html = '<b>You appear to be on a phone.</b> The USB installer needs ' +
+              'Chrome/Edge on a desktop computer; on this device, ' +
+              '<a href="control-launcher.apk" download>download the APK</a> directly.';
+          } else if (hasUsb) {
+            html = '<b>Desktop browser with WebUSB detected</b> — plug the ' +
+              'Android phone in, unlock it, enable USB debugging, then use ' +
+              '<b>1 · Connect phone</b> below and pick it in the chooser. ' +
+              'If it is not listed, try another cable/port or ' +
+              '“Show all USB devices”.';
+          } else {
+            html = '<b>Desktop browser without WebUSB</b> (' + platform + '). ' +
+              'USB install needs Chrome or Edge; the wireless section below ' +
+              'can still build the exact adb commands for this computer.';
+          }
+          el.innerHTML = html;
+        }
+        function detect(extra) {
+          var nav = navigator || {};
+          var ua = String(nav.userAgent || '');
+          var uaData = nav.userAgentData || null;
+          var platform = (extra && extra.platform) ||
+            (uaData && uaData.platform) || nav.platform || '(unknown)';
+          var mobile = extra && typeof extra.mobile === 'boolean' ? extra.mobile
+            : (uaData && typeof uaData.mobile === 'boolean' ? uaData.mobile : null);
+          var touch = nav.maxTouchPoints || 0;
+          var coarse = false;
+          try { coarse = window.matchMedia('(pointer: coarse)').matches; } catch (e) {}
+          var smallScreen = Math.min(screen.width || 9999, screen.height || 9999) <= 820;
+          var isAndroid = /Android/i.test(ua) || /Android/i.test(platform) ||
+            /* Chrome "Desktop site" on Android reports a Linux desktop UA;
+               touch + coarse pointer + phone-size screen gives it away. */
+            (/Linux/i.test(platform) && touch > 0 && coarse && smallScreen && !/CrOS/i.test(ua));
+          var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+            (/Mac/i.test(platform) && touch > 1 && coarse);
+          var isPhone = mobile === true || isAndroid || /Mobile/i.test(ua) ||
+            (touch > 0 && coarse && smallScreen && !/CrOS/i.test(ua));
+          var kind = isAndroid ? 'android-phone' : isIOS ? 'ios-device'
+            : isPhone ? 'phone' : 'desktop';
+          window.__controlDeviceKind = kind;
+          render(kind, platform, !!nav.usb);
+        }
+        try {
+          detect(null);
+          var uaData = navigator.userAgentData;
+          if (uaData && uaData.getHighEntropyValues) {
+            uaData.getHighEntropyValues(['platform', 'mobile', 'model'])
+              .then(function (v) { detect(v); })
+              .catch(function () { /* sync result already shown */ });
+          }
+        } catch (e) { /* static fallback text stays visible */ }
+      })();
+      </script>
       <div id="browser-warning" class="inst-warning" hidden></div>
 
       <section class="inst-card" aria-label="USB install">

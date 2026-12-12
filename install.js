@@ -962,17 +962,25 @@ function buildWirelessCommands(f, apkUrl) {
  * reported separately — desktop Chrome/Edge has it, phone browsers
  * effectively never expose a usable ADB host road to themselves.
  */
-function detectDeviceContext(nav) {
+function detectDeviceContext(nav, env) {
   nav = nav || {};
+  env = env || {};
   var ua = String(nav.userAgent || '');
   var uaData = nav.userAgentData || null;
-  var platform = (uaData && uaData.platform) || nav.platform || '';
-  var mobileHint = uaData && typeof uaData.mobile === 'boolean' ? uaData.mobile : null;
-  var isAndroid = /Android/i.test(ua) || /Android/i.test(platform);
+  var platform = env.platform || (uaData && uaData.platform) || nav.platform || '';
+  var mobileHint = typeof env.mobile === 'boolean' ? env.mobile
+    : (uaData && typeof uaData.mobile === 'boolean' ? uaData.mobile : null);
+  var touch = nav.maxTouchPoints || 0;
+  var coarse = !!env.coarsePointer;
+  var smallScreen = typeof env.minScreenSide === 'number' && env.minScreenSide <= 820;
+  var isAndroid = /Android/i.test(ua) || /Android/i.test(platform) ||
+    /* Chrome "Desktop site" on Android reports a Linux desktop UA;
+       touch + coarse pointer + phone-size screen gives it away. */
+    (/Linux/i.test(platform) && touch > 0 && coarse && smallScreen && !/CrOS/i.test(ua));
   var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
-    (/Mac/i.test(platform) && (nav.maxTouchPoints || 0) > 1);
+    (/Mac/i.test(platform) && touch > 1 && coarse);
   var isPhone = mobileHint === true || isAndroid || /iPhone|iPod/i.test(ua) ||
-    /Mobile/i.test(ua);
+    /Mobile/i.test(ua) || (touch > 0 && coarse && smallScreen && !/CrOS/i.test(ua));
   var kind = isAndroid ? 'android-phone' : isIOS ? 'ios-device'
     : isPhone ? 'phone' : 'desktop';
   return {
@@ -1497,9 +1505,17 @@ if (typeof document !== 'undefined') {
 
     /* ----- same-device detection ----- */
 
-    function showDeviceDetection() {
-      var ctx = detectDeviceContext(navigator);
+    function deviceEnv(extra) {
+      var env = extra || {};
+      try { env.coarsePointer = window.matchMedia('(pointer: coarse)').matches; } catch (e) {}
+      try { env.minScreenSide = Math.min(screen.width || 9999, screen.height || 9999); } catch (e) {}
+      return env;
+    }
+
+    function showDeviceDetection(extra) {
+      var ctx = detectDeviceContext(navigator, deviceEnv(extra));
       var el = $('device-detect');
+      if (!el) return ctx; /* stale cached HTML without the banner */
       var html;
       if (ctx.kind === 'android-phone') {
         html = '<b>You are on an Android phone</b> — likely the very phone ' +
@@ -1536,6 +1552,51 @@ if (typeof document !== 'undefined') {
         ', WebUSB ' + (ctx.hasWebUsb ? 'yes' : 'no') +
         ', raw sockets ' + (ctx.hasRawSockets ? 'yes' : 'no') + '.');
       return ctx;
+    }
+
+    /* Refine with UA-CH high-entropy values when available, and report
+       USB devices the browser already has permission for — a plugged-in
+       phone this page was previously authorized for shows up here even
+       before Connect is pressed. New plug-ins are announced live. */
+    function refineDeviceDetection() {
+      var uaData = navigator.userAgentData;
+      if (uaData && uaData.getHighEntropyValues) {
+        uaData.getHighEntropyValues(['platform', 'mobile', 'model'])
+          .then(function (v) { showDeviceDetection(v); })
+          .catch(function () { /* sync detection already shown */ });
+      }
+      if (!navigator.usb) return;
+      function describeUsb(d) {
+        return (d.productName || 'USB device') +
+          (d.manufacturerName ? ' (' + d.manufacturerName + ')' : '') +
+          ' [' + d.vendorId.toString(16) + ':' + d.productId.toString(16) + ']';
+      }
+      if (navigator.usb.getDevices) {
+        navigator.usb.getDevices().then(function (devices) {
+          if (devices && devices.length) {
+            log('USB device(s) this page already has permission for: ' +
+              devices.map(describeUsb).join(', ') +
+              '. Press 1 · Connect phone to use it.', 'ok');
+            var el = $('device-detect');
+            if (el) {
+              el.innerHTML += ' <b>Already-authorized USB device present:</b> ' +
+                devices.map(describeUsb).join(', ') + '.';
+            }
+          } else {
+            log('No previously-authorized USB device present yet. Plug the ' +
+              'phone in (unlocked, USB debugging on), then press ' +
+              '1 · Connect phone and pick it in the chooser.');
+          }
+        }).catch(function (err) {
+          log('USB presence check failed: ' + err.message, 'warn');
+        });
+      }
+      if (navigator.usb.addEventListener) {
+        navigator.usb.addEventListener('connect', function (event) {
+          log('USB device plugged in: ' + describeUsb(event.device) +
+            '. Press 1 · Connect phone to use it.', 'ok');
+        });
+      }
     }
 
     /* ----- wireless ADB ----- */
@@ -1643,10 +1704,15 @@ if (typeof document !== 'undefined') {
 
     /* ----- wiring ----- */
 
-    document.addEventListener('DOMContentLoaded', function () {
-      showDeviceDetection();
-      checkBrowser();
-      renderQr();
+    function initPage() {
+      /* Each step isolated: one failure (stale cached HTML missing an
+         element, QR CDN down, …) must not kill detection or wiring. */
+      [showDeviceDetection, refineDeviceDetection, checkBrowser, renderQr]
+        .forEach(function (step) {
+          try { step(); } catch (err) {
+            try { log('Page init step failed: ' + err.message, 'warn'); } catch (e) {}
+          }
+        });
       $('btn-connect').addEventListener('click', function () { connect(false); });
       $('btn-connect-all').addEventListener('click', function () { connect(true); });
       $('btn-disconnect').addEventListener('click', disconnect);
@@ -1705,6 +1771,15 @@ if (typeof document !== 'undefined') {
         });
       }
       refreshButtons();
-    });
+    }
+
+    /* defer normally runs before DOMContentLoaded, but a cached/async
+       load can land after it — then the listener would never fire and
+       the page (detection included) would stay inert. */
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPage);
+    } else {
+      initPage();
+    }
   })();
 }
