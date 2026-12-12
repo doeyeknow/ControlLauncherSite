@@ -1,0 +1,138 @@
+/* Control web installer — page styles.
+   Tokens come from style.css (--bg, --surface, --accent, --line, …);
+   everything here is scoped under .inst- / #log / .step- so it cannot
+   leak into the rest of the site. */
+
+.inst-wrap { max-width: 880px; margin: 0 auto; padding: 40px 24px 72px; }
+.inst-wrap h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.05; margin: 0 0 14px; letter-spacing: -.02em; }
+.inst-wrap h2 { font-size: 22px; margin: 0 0 10px; }
+.inst-wrap p { color: var(--ink-soft); max-width: 44em; }
+.inst-lede { font-size: 17px; }
+
+.inst-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px; border-bottom: 1px solid var(--line);
+  background: var(--pine-deep);
+}
+.inst-brand { color: var(--ink); text-decoration: none; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; font-size: 14px; }
+.inst-brand .dot { color: var(--accent); }
+.inst-topbar nav a { color: var(--ink-soft); text-decoration: none; margin-left: 18px; font-size: 14px; }
+.inst-topbar nav a:hover { color: var(--accent); }
+
+.inst-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 16px; padding: 22px; margin: 22px 0;
+}
+.inst-warning {
+  border: 1px solid var(--signal); color: #fde68a;
+  background: rgba(251, 191, 36, .08);
+  border-radius: 12px; padding: 14px 16px; margin: 18px 0; font-size: 15px;
+}
+.inst-privacy {
+  border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; margin: 18px 0;
+  color: var(--ink-soft); font-size: 15px;
+}
+
+.inst-steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.inst-steps li {
+  counter-increment: step; position: relative;
+  padding: 8px 0 8px 44px; color: var(--dim); border-bottom: 1px solid var(--line);
+}
+.inst-steps li:last-child { border-bottom: 0; }
+.inst-steps li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 6px;
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid var(--dot-line); color: var(--dim);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 13px;
+}
+.inst-steps li b { color: var(--ink-soft); font-weight: 600; }
+.inst-steps li.step-active { color: var(--ink); }
+.inst-steps li.step-active::before { border-color: var(--signal); color: var(--signal); }
+.inst-steps li.step-done { color: var(--ink-soft); }
+.inst-steps li.step-done::before { content: "✓"; border-color: var(--accent); color: var(--accent); }
+.inst-steps li.step-error { color: #fca5a5; }
+.inst-steps li.step-error::before { content: "!"; border-color: #f87171; color: #f87171; }
+
+.inst-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 6px; align-items: center; }
+.inst-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent); color: var(--accent-ink);
+  font-weight: 700; font-size: 15px; border: 0; border-radius: 9px;
+  padding: 12px 20px; min-height: 46px; cursor: pointer; font-family: var(--sans);
+}
+.inst-btn:active { transform: translateY(1px); }
+.inst-btn:disabled { opacity: .38; cursor: not-allowed; transform: none; }
+.inst-btn-secondary {
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--dot-line); font-weight: 600;
+}
+.inst-btn-small { padding: 8px 14px; min-height: 38px; font-size: 13.5px; }
+.inst-link-btn {
+  background: none; border: 0; color: var(--accent); cursor: pointer;
+  font-size: 13.5px; padding: 4px 0; text-decoration: underline; font-family: var(--sans);
+}
+.inst-link-btn:disabled { opacity: .38; cursor: not-allowed; }
+
+#device-summary {
+  font-family: var(--mono); font-size: 13.5px; color: var(--accent);
+  border: 1px solid var(--dot-line); border-radius: 10px;
+  padding: 10px 14px; margin: 14px 0 0; background: rgba(74, 222, 128, .06);
+}
+
+.inst-progress { margin: 16px 0 4px; }
+.inst-progress-track {
+  height: 10px; border-radius: 999px; background: var(--surface2);
+  border: 1px solid var(--line); overflow: hidden;
+}
+#progress-bar { height: 100%; width: 0; background: var(--accent); transition: width .15s linear; }
+#progress-label { font-family: var(--mono); font-size: 12.5px; color: var(--dim); margin-top: 6px; }
+
+.inst-options { display: grid; gap: 12px; margin-top: 8px; }
+.inst-option {
+  display: flex; gap: 12px; align-items: flex-start;
+  border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+  background: var(--panel); cursor: pointer;
+}
+.inst-option input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.inst-option b { color: var(--ink); }
+.inst-option span { display: block; color: var(--dim); font-size: 14px; margin-top: 2px; }
+.inst-option code { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); word-break: break-all; }
+
+#log {
+  background: #0a0f0c; border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px 16px; height: 340px; overflow-y: auto;
+  font-family: var(--mono); font-size: 12.5px; line-height: 1.55; color: var(--ink-soft);
+  white-space: pre-wrap; word-break: break-word;
+}
+.log-line { margin: 0; }
+.log-ok { color: var(--accent); }
+.log-warn { color: var(--signal); }
+.log-error { color: #f87171; }
+.log-block {
+  margin: 2px 0 8px 18px; padding: 8px 12px;
+  border-left: 2px solid var(--dot-line); color: var(--ink);
+  white-space: pre-wrap; word-break: break-word;
+}
+.inst-log-actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+
+.inst-qr-grid { display: grid; grid-template-columns: 300px 1fr; gap: 26px; align-items: start; }
+@media (max-width: 720px) { .inst-qr-grid { grid-template-columns: 1fr; } }
+#qr-box {
+  background: #fff; border-radius: 12px; padding: 10px;
+  max-width: 320px; min-height: 120px;
+  display: flex; align-items: center; justify-content: center;
+}
+#qr-box svg { display: block; }
+.qr-fallback-note { color: #374151; font-size: 14px; margin: 8px; }
+#qr-payload {
+  width: 100%; min-height: 110px; resize: vertical;
+  background: #0a0f0c; color: var(--ink-soft);
+  border: 1px solid var(--line); border-radius: 10px;
+  font-family: var(--mono); font-size: 11.5px; padding: 10px 12px;
+}
+.inst-ol { color: var(--ink-soft); line-height: 1.65; padding-left: 22px; }
+.inst-ol li { margin-bottom: 7px; }
+.inst-note { font-size: 13.5px; color: var(--dim); }
+.inst-footer { border-top: 1px solid var(--line); padding: 22px 24px; color: var(--dim); font-size: 13.5px; text-align: center; }

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Install Control Launcher on an Android phone straight from Chrome or Edge over USB (WebUSB ADB) — no desktop ADB install needed. Or provision a fresh phone as device owner with a QR code." />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://launcher.eyeknow.app/install.html" />
+    <link rel="icon" href="data:," />
+    <title>Install Control — WebUSB installer &amp; QR provisioning</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="install.css" />
+    <!-- QR rendering only. The ADB installer itself is hand-written in
+         install.js with no library dependency; if this CDN script fails
+         to load, the copyable payload text below still works. -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    <script defer src="install.js"></script>
+  </head>
+  <body>
+    <div class="inst-topbar">
+      <a class="inst-brand" href="index.html">Control<span class="dot">.</span></a>
+      <nav aria-label="Site">
+        <a href="index.html">Home</a>
+        <a href="guide.html">Setup guide</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="index.html#download">Download</a>
+      </nav>
+    </div>
+
+    <main class="inst-wrap">
+      <p class="kicker">Web installer</p>
+      <h1>Install Control from your browser</h1>
+      <p class="inst-lede">
+        Plug the phone into this computer with a USB cable and this page talks
+        ADB to it directly over WebUSB — no Android SDK, no desktop
+        <span class="mono">adb</span> install. It downloads the current Control
+        APK from this site, verifies its SHA-256, pushes it to the phone, and
+        installs it.
+      </p>
+
+      <div class="inst-privacy">
+        <b>Plainly:</b> this only works in <b>Chrome or Edge on a desktop
+        computer</b> (WebUSB). <b>USB debugging must be enabled on the phone</b>,
+        and the phone will show an <b>RSA fingerprint prompt</b> (“Allow USB
+        debugging?”) the first time — that prompt is the phone asking whether
+        it trusts this browser. <b>No device data leaves your browser.</b>
+        The ADB conversation happens locally between this tab and the phone
+        over the cable; the only network traffic is downloading the APK and
+        <span class="mono">version.json</span> from this site. The browser
+        saves its ADB host key in IndexedDB so the phone only asks once.
+      </div>
+
+      <div id="browser-warning" class="inst-warning" hidden></div>
+
+      <section class="inst-card" aria-label="USB install">
+        <h2>Install over USB</h2>
+        <p>
+          Before you start: on the phone, enable Developer options
+          (Settings → About phone → tap <b>Build number</b> seven times), then
+          turn on <b>USB debugging</b> in Developer options. Unlock the phone,
+          plug it in with a data-capable cable, and keep it unlocked — the
+          authorization prompt will not appear on a locked screen. If desktop
+          ADB or Android Studio is running, close it first
+          (<span class="mono">adb kill-server</span>); only one program can
+          hold the phone's ADB interface.
+        </p>
+
+        <ol class="inst-steps">
+          <li id="step-browser"><b>Browser check</b> — Chrome/Edge desktop with WebUSB.</li>
+          <li id="step-connect"><b>Connect phone</b> — pick it in the browser's USB chooser.</li>
+          <li id="step-authorize"><b>Authorize</b> — tap “Allow” on the phone's RSA prompt if it appears.</li>
+          <li id="step-download"><b>Download &amp; verify APK</b> — SHA-256 checked against version.json.</li>
+          <li id="step-upload"><b>Upload to phone</b> — ADB sync push to /data/local/tmp/.</li>
+          <li id="step-install"><b>Install</b> — pm install, exact device output in the log.</li>
+          <li id="step-extras"><b>Optional extras</b> — whichever boxes you tick below.</li>
+          <li id="step-done"><b>Done</b> — open Control on the phone.</li>
+        </ol>
+
+        <div class="inst-actions">
+          <button id="btn-connect" class="inst-btn" type="button">1 · Connect phone</button>
+          <button id="btn-download" class="inst-btn inst-btn-secondary" type="button">2 · Download &amp; verify APK</button>
+          <button id="btn-install" class="inst-btn" type="button" disabled>3 · Install on phone</button>
+          <button id="btn-disconnect" class="inst-btn inst-btn-secondary" type="button" disabled>Disconnect</button>
+        </div>
+        <button id="btn-connect-all" class="inst-link-btn" type="button">
+          Phone not listed? Show all USB devices instead
+        </button>
+
+        <div id="device-summary" hidden></div>
+
+        <div id="progress-wrap" class="inst-progress" hidden>
+          <div class="inst-progress-track"><div id="progress-bar"></div></div>
+          <div id="progress-label"></div>
+        </div>
+
+        <h2 style="margin-top:26px">Optional extras</h2>
+        <p class="inst-note">
+          Run after a successful install, in this order. Every command and its
+          exact output is written to the log below; a failing extra never
+          undoes the install.
+        </p>
+        <div class="inst-options">
+          <label class="inst-option">
+            <input type="checkbox" id="opt-permissions" checked />
+            <span>
+              <b>Grant runtime permissions</b>
+              <span>Contacts, phone, SMS, camera, microphone, location, notifications,
+              Bluetooth, media — so Control works without a permission hunt.
+              Permissions your Android version or the app doesn't have will fail
+              in the log; that is harmless.
+              <code>pm grant app.control.launcher android.permission.…</code></span>
+            </span>
+          </label>
+          <label class="inst-option">
+            <input type="checkbox" id="opt-home" checked />
+            <span>
+              <b>Set Control as the home app</b>
+              <span><code>cmd role add-role-holder android.app.role.HOME app.control.launcher</code></span>
+            </span>
+          </label>
+          <label class="inst-option">
+            <input type="checkbox" id="opt-wireless" />
+            <span>
+              <b>Enable wireless debugging</b>
+              <span><code>settings put global adb_wifi_enabled 1</code> — on Android 11+
+              you may still need to confirm/pair under Developer options →
+              Wireless debugging.</span>
+            </span>
+          </label>
+          <label class="inst-option">
+            <input type="checkbox" id="opt-device-owner" />
+            <span>
+              <b>Set Control as device owner</b>
+              <span><code>dpm set-device-owner app.control.launcher/app.control.launcher.AdminReceiver</code>
+              — <b>only works when no accounts are on the phone</b> (fresh or
+              factory-reset state). On a phone already in use Android will
+              refuse; the exact error lands in the log. For a fresh phone the
+              QR provisioning below is the reliable path.</span>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <section class="inst-card" aria-label="Log">
+        <h2>Log</h2>
+        <div id="log" aria-live="polite"></div>
+        <div class="inst-log-actions">
+          <button id="btn-copy-log" class="inst-btn inst-btn-secondary inst-btn-small" type="button">Copy log</button>
+          <button id="btn-clear-log" class="inst-btn inst-btn-secondary inst-btn-small" type="button">Clear log</button>
+          <button id="btn-forget-key" class="inst-btn inst-btn-secondary inst-btn-small" type="button">Forget saved ADB key</button>
+        </div>
+        <p class="inst-note">
+          The saved key lives only in this browser profile (IndexedDB). Forgetting
+          it makes the phone show the RSA prompt again next time; to fully
+          un-trust this browser, also use “Revoke USB debugging authorizations”
+          in the phone's Developer options.
+        </p>
+      </section>
+
+      <section class="inst-card" aria-label="QR provisioning">
+        <h2>Fresh phone? Provision with a QR code</h2>
+        <p>
+          For a factory-reset phone, Android can install Control and make it
+          <b>device owner</b> during first setup — no computer, no cable, no
+          accounts added first. The QR code carries the provisioning payload;
+          the phone downloads the APK from this site and checks it against the
+          signing-certificate checksum in the payload.
+        </p>
+        <div class="inst-qr-grid">
+          <div id="qr-box" aria-label="Provisioning QR code"></div>
+          <div>
+            <ol class="inst-ol">
+              <li><b>Factory-reset the phone</b> (or use a brand-new one). Do
+                <b>not</b> add any Google or other accounts before provisioning —
+                device-owner setup is refused once an account exists.</li>
+              <li>On the first setup (“Welcome”) screen, <b>tap the same spot
+                six times</b>. The QR scanner opens.</li>
+              <li><b>Scan this QR code.</b> Join Wi-Fi when prompted — the phone
+                needs internet to download Control from
+                <span class="mono">launcher.eyeknow.app</span>.</li>
+              <li>Let setup finish. Control installs as device owner and the
+                rest of setup continues; add accounts afterwards.</li>
+            </ol>
+            <p class="inst-note">
+              If the camera won't focus this close, make the window bigger or
+              zoom the page — the code is dense because the payload is long.
+            </p>
+          </div>
+        </div>
+        <p class="inst-note" style="margin-top:18px">
+          Exact payload in the QR code (copyable fallback — any QR generator
+          can rebuild the code from this text):
+        </p>
+        <textarea id="qr-payload" readonly spellcheck="false" aria-label="Provisioning payload JSON"></textarea>
+        <div class="inst-log-actions">
+          <button id="btn-copy-payload" class="inst-btn inst-btn-secondary inst-btn-small" type="button">Copy payload</button>
+        </div>
+      </section>
+
+      <section class="inst-card" aria-label="Troubleshooting">
+        <h2>If it doesn't connect</h2>
+        <ol class="inst-ol">
+          <li><b>Phone not in the chooser:</b> USB debugging off, a charge-only
+            cable, or USB mode set to charging/PTP. Unlock the phone, check
+            Developer options, try another cable/port, then use “Show all USB
+            devices”.</li>
+          <li><b>“Could not claim the ADB USB interface”:</b> desktop ADB,
+            Android Studio, or a file-transfer app holds the phone. Close it
+            (<span class="mono">adb kill-server</span>) and retry. On Windows,
+            the ADB interface may need the Google USB / WinUSB driver.</li>
+          <li><b>No RSA prompt on the phone:</b> the screen must be unlocked.
+            If you denied it before, use “Revoke USB debugging
+            authorizations” in Developer options, unplug, replug, reconnect.</li>
+          <li><b>Install Failure in the log:</b> the exact
+            <span class="mono">Failure [INSTALL_…]</span> reason from the phone
+            is printed verbatim — that string is the thing to search or report.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="inst-footer">
+      Control — root-style Android control without rooting ·
+      <a href="index.html">launcher.eyeknow.app</a>
+    </footer>
+  </body>
+</html>
